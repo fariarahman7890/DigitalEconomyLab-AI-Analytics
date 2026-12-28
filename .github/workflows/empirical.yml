@@ -1,0 +1,28 @@
+name: Broadband replication
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: research/requirements.txt
+      - run: pip install -r research/requirements.txt
+      - run: python -m unittest research.test_study -v
+      - run: python -m research.run --out replicated
+      - name: Compare all numerical tables
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          for f in Path('results').glob('*.csv'):
+              print(f)
+              pd.testing.assert_frame_equal(pd.read_csv(f),pd.read_csv(Path('replicated')/f.name),
+                                            check_exact=False,rtol=1e-5,atol=1e-6)
+          PY
