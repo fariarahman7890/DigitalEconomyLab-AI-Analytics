@@ -7,3 +7,6 @@ __pycache__/
 output/
 .coverage
 .pytest_cache/
+
+raw/
+replicated/
