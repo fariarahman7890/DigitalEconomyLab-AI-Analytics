@@ -1,0 +1,30 @@
+{
+  "economy": "DEMO-001",
+  "feature_year": 2026,
+  "target_year": 2027,
+  "model": "ridge",
+  "baseline": 100.0,
+  "scenario": 100.0,
+  "delta": 0.0,
+  "illustrative_band": [
+    96.33292366551947,
+    100
+  ],
+  "baseline_features": {
+    "adoption": 100,
+    "connectivity": 60.6142,
+    "digital_skills": 77.3409,
+    "payment_access": 66.9709,
+    "innovation": 82.6117,
+    "affordability": 58.4782
+  },
+  "scenario_features": {
+    "adoption": 100,
+    "connectivity": 60.6142,
+    "digital_skills": 87.3409,
+    "payment_access": 66.9709,
+    "innovation": 87.6117,
+    "affordability": 58.4782
+  },
+  "interpretation": "Noncausal model sensitivity on fictional inputs; out-of-period extrapolation."
+}
