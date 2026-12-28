@@ -1,0 +1,138 @@
+{
+  "scope": "fictional panel; not real economic predictions",
+  "seed": 42,
+  "observations": 720,
+  "economies": 60,
+  "features": [
+    "adoption",
+    "connectivity",
+    "digital_skills",
+    "payment_access",
+    "innovation",
+    "affordability"
+  ],
+  "split": {
+    "train": {
+      "n": 420,
+      "feature_years": [
+        2015,
+        2021
+      ],
+      "target_years": [
+        2016,
+        2022
+      ]
+    },
+    "validation": {
+      "n": 120,
+      "feature_years": [
+        2022,
+        2023
+      ],
+      "target_years": [
+        2023,
+        2024
+      ]
+    },
+    "test": {
+      "n": 120,
+      "feature_years": [
+        2024,
+        2025
+      ],
+      "target_years": [
+        2025,
+        2026
+      ]
+    }
+  },
+  "selection": "lowest validation MAE; no test-based tuning",
+  "selected": "ridge",
+  "validation": {
+    "persistence": {
+      "mae": 3.031585,
+      "rmse": 3.70506077563738,
+      "bias": -3.031585,
+      "n": 120
+    },
+    "ridge": {
+      "mae": 1.3579132996851455,
+      "rmse": 1.9197682321060987,
+      "bias": -0.9731974744935898,
+      "n": 120
+    },
+    "hist_gradient_boosting": {
+      "mae": 1.3716798482578612,
+      "rmse": 1.7221559664274888,
+      "bias": -0.02200130866085841,
+      "n": 120
+    }
+  },
+  "test": {
+    "persistence": {
+      "mae": 2.065969166666667,
+      "rmse": 2.8436268501246786,
+      "bias": -2.0577208333333337,
+      "n": 120
+    },
+    "ridge": {
+      "mae": 1.0038891727635006,
+      "rmse": 1.5618862551519561,
+      "bias": -0.8372958283989856,
+      "n": 120
+    },
+    "hist_gradient_boosting": {
+      "mae": 1.5972658139343061,
+      "rmse": 2.0023699301563096,
+      "bias": -0.36792974136953377,
+      "n": 120
+    }
+  },
+  "test_by_region": {
+    "Region A": {
+      "mae": 1.330401961784905,
+      "rmse": 1.8465811659094336,
+      "bias": -1.1266305756413673,
+      "n": 20
+    },
+    "Region B": {
+      "mae": 1.1627915974450573,
+      "rmse": 1.6877110077915238,
+      "bias": -1.0013911203372448,
+      "n": 20
+    },
+    "Region C": {
+      "mae": 0.4578764626477415,
+      "rmse": 0.7918822159793426,
+      "bias": -0.2712066916618319,
+      "n": 20
+    },
+    "Region D": {
+      "mae": 1.1394317523901734,
+      "rmse": 1.5650499252631551,
+      "bias": -0.8117776953120511,
+      "n": 20
+    },
+    "Region E": {
+      "mae": 1.2022087164796957,
+      "rmse": 1.884403874850027,
+      "bias": -1.1369501609338415,
+      "n": 20
+    },
+    "Region F": {
+      "mae": 0.7306245458334306,
+      "rmse": 1.3233536639852275,
+      "bias": -0.6758187265075772,
+      "n": 20
+    }
+  },
+  "paired_mae_improvement_over_persistence": {
+    "difference": 1.0620799939031664,
+    "lower": 0.8002729567213912,
+    "upper": 1.3349423838736727,
+    "draws": 1000,
+    "unit": "synthetic economy"
+  },
+  "validation_residual_90th_percentile": 3.667076334480524,
+  "empirical_test_band_coverage": 0.9666666666666667
+}
